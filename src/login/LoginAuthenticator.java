@@ -15,41 +15,30 @@ public class LoginAuthenticator {
         this.storedPassword = password;
     }
     
-    /**
-     * Authenticates user login attempt with decision structure
-     * Provides appropriate confirmation and error messages
+        /**
+     * Authenticates user login attempt with decision structure.
+     * Matches the exact IIE string requirements for login status checking.
      * 
      * @param enteredUsername username entered by user
      * @param enteredPassword password entered by user
-     * @return confirmation or error message
+     * @return official verification status message
      */
     public String authenticate(String enteredUsername, String enteredPassword) {
         
-        // Decision Structure: Check for empty inputs
-        if (enteredUsername == null || enteredUsername.trim().isEmpty()) {
-            return "Error: Username cannot be empty";
+        // Decision Structure: Check for empty inputs or non-matching credentials
+        if (enteredUsername == null || enteredPassword == null || 
+            !enteredUsername.equals(storedUsername) || !enteredPassword.equals(storedPassword)) {
+            
+            return "Username or password incorrect, please check your credentials and try again.";
         }
         
-        if (enteredPassword == null || enteredPassword.trim().isEmpty()) {
-            return "Error: Password cannot be empty";
-        }
-        
-        // Decision Structure: Validate username
-        if (!enteredUsername.equals(storedUsername)) {
-            return "Error: Invalid username. Please try again.";
-        }
-        
-        // Decision Structure: Validate password
-        if (!enteredPassword.equals(storedPassword)) {
-            return "Error: Invalid password. Please try again.";
-        }
-        
-        // Success confirmation message
-        return "Success: User authenticated successfully. Welcome!";
+        // Success confirmation message matching official specifications
+        return "A successful login Status";
     }
+
     
-    public boolean isValidLogin(String username, String password) {
+        public boolean isValidLogin(String username, String password) {
         String result = authenticate(username, password);
-        return result.startsWith("Success");
+        return result.equals("A successful login Status");
     }
 }

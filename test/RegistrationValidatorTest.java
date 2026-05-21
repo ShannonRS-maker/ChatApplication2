@@ -108,47 +108,72 @@ public class RegistrationValidatorTest {
                     validator.validatePassword(null));
     }
     
-    // ===== PHONE TESTS =====
+        // ===== PHONE TESTS =====
     
     @Test
-    public void testValidPhoneTenDigits() {
-        assertTrue("Valid 10 digit phone should pass", 
-                   validator.validatePhoneRegex("1234567890"));
+    public void testValidSouthAfricanMobileCompact() {
+        assertTrue("Valid 10-digit SA mobile starting with 08 should pass", 
+                   validator.validatePhoneRegex("0821234567"));
+        assertTrue("Valid 10-digit SA mobile starting with 07 should pass", 
+                   validator.validatePhoneRegex("0719876543"));
+        assertTrue("Valid 10-digit SA mobile starting with 06 should pass", 
+                   validator.validatePhoneRegex("0631112222"));
     }
     
     @Test
-    public void testValidPhoneFormatted() {
-        assertTrue("Valid formatted phone (XXX-XXX-XXXX) should pass", 
-                   validator.validatePhoneRegex("123-456-7890"));
+    public void testValidSouthAfricanMobileFormatted() {
+        assertTrue("Valid hyphenated SA mobile format should pass", 
+                   validator.validatePhoneRegex("082-123-4567"));
+    }
+    
+    @Test
+    public void testInvalidPhoneWrongPrefix() {
+        assertFalse("Landline or non-SA prefix should fail", 
+                    validator.validatePhoneRegex("0123456789"));
+        assertFalse("Prefix starting with non-zero should fail", 
+                    validator.validatePhoneRegex("8234567890"));
     }
     
     @Test
     public void testInvalidPhoneTooShort() {
         assertFalse("Phone with fewer than 10 digits should fail", 
-                    validator.validatePhoneRegex("123456789"));
+                    validator.validatePhoneRegex("0821234"));
     }
     
     @Test
     public void testInvalidPhoneTooLong() {
         assertFalse("Phone with more than 10 digits should fail", 
-                    validator.validatePhoneRegex("12345678901"));
+                    validator.validatePhoneRegex("082123456789"));
     }
     
     @Test
     public void testInvalidPhoneWrongFormat() {
-        assertFalse("Phone with wrong format should fail", 
-                    validator.validatePhoneRegex("123456-7890"));
+        assertFalse("Mismatched hyphen placements should fail", 
+                    validator.validatePhoneRegex("08212-34567"));
     }
     
     @Test
-    public void testInvalidPhoneWithLetters() {
-        assertFalse("Phone with letters should fail", 
-                    validator.validatePhoneRegex("12345abcde"));
+    public void testInvalidPhoneWithLettersAndSpecialChars() {
+        assertFalse("Phone containing letters should fail", 
+                    validator.validatePhoneRegex("082abc4567"));
+        assertFalse("Phone containing malicious special characters should fail", 
+                    validator.validatePhoneRegex("082!123@456"));
     }
     
     @Test
     public void testInvalidPhoneNull() {
-        assertFalse("Null phone should fail", 
+        assertFalse("Null phone reference should fail gracefully", 
                     validator.validatePhoneRegex(null));
     }
+    
+    @Test
+    public void testInvalidPhoneEmptyOrWhitespace() {
+        assertFalse("Empty phone string should fail", 
+                    validator.validatePhoneRegex(""));
+        assertFalse("String with only spaces should fail", 
+                    validator.validatePhoneRegex("          "));
+    }
 }
+
+    
+   

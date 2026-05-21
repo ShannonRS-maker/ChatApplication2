@@ -75,9 +75,10 @@ public class RegistrationValidator {
         return true;
     }
     
-    /**
-     * Validates phone number using regex pattern
-     * Accepts: 10 digit format or XXX-XXX-XXXX format
+       /**
+     * Validates phone number according to strict South African mobile standards.
+     * Accepts standard 10-digit format starting with 06, 07, or 08
+     * Forms allowed: 0821234567 OR 082-123-4567
      * 
      * @param phone the phone number to validate
      * @return true if valid, false otherwise
@@ -87,8 +88,10 @@ public class RegistrationValidator {
             return false;
         }
         
-        // Pattern: 10 consecutive digits OR XXX-XXX-XXXX
-        return phone.matches("^\\d{10}$") || 
-               phone.matches("^\\d{3}-\\d{3}-\\d{4}$");
+        // Strict pattern: Must start with 0, followed by 6, 7, or 8, then 8 more digits.
+        // Option 1: 10 straight digits (e.g., 0821234567)
+        // Option 2: Hyphenated format (e.g., 082-123-4567)
+        return phone.matches("^0[6-8]\\d{8}$") || 
+               phone.matches("^0[6-8]\\d{1}-\\d{3}-\\d{4}$");
     }
 }

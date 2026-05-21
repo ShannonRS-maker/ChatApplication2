@@ -1,85 +1,69 @@
-
-
 import login.LoginAuthenticator;
 import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
 /**
- * Unit tests for Login Authenticator
- * Tests authentication logic and decision structures
+ * Robust Unit tests for Login Authenticator.
+ * Tests strict IIE string outputs and handles critical edge cases.
  */
 public class LoginAuthenticatorTest {
     
     private LoginAuthenticator authenticator;
+    private final String expectedSuccess = "A successful login Status";
+    private final String expectedFailure = "Username or password incorrect, please check your credentials and try again.";
     
     @Before
     public void setUp() {
-        authenticator = new LoginAuthenticator("user_1", "Pass123!");
+        // Setting up standard valid test credentials
+        authenticator = new LoginAuthenticator("user1", "Pass123!");
     }
     
     @Test
-    public void testSuccessfulLogin() {
-        String result = authenticator.authenticate("user_1", "Pass123!");
-        assertTrue("Successful login should return success message", 
-                   result.startsWith("Success"));
+    public void testSuccessfulLoginOutput() {
+        String result = authenticator.authenticate("user1", "Pass123!");
+        assertEquals("Should match strict IIE success string exactly", 
+                     expectedSuccess, result);
     }
     
     @Test
-    public void testInvalidUsername() {
-        String result = authenticator.authenticate("wrong_user", "Pass123!");
-        assertTrue("Invalid username should return error", 
-                   result.startsWith("Error"));
-        assertTrue("Error should mention invalid username", 
-                   result.contains("username"));
+    public void testInvalidUsernameOutput() {
+        String result = authenticator.authenticate("wrong_u", "Pass123!");
+        assertEquals("Should match strict IIE failure string exactly", 
+                     expectedFailure, result);
     }
     
     @Test
-    public void testInvalidPassword() {
-        String result = authenticator.authenticate("user_1", "WrongPass123!");
-        assertTrue("Invalid password should return error", 
-                   result.startsWith("Error"));
-        assertTrue("Error should mention invalid password", 
-                   result.contains("password"));
+    public void testInvalidPasswordOutput() {
+        String result = authenticator.authenticate("user1", "WrongPass1!");
+        assertEquals("Should match strict IIE failure string exactly", 
+                     expectedFailure, result);
     }
     
     @Test
-    public void testEmptyUsername() {
-        String result = authenticator.authenticate("", "Pass123!");
-        assertTrue("Empty username should return error", 
-                   result.startsWith("Error"));
+    public void testEmptyAndNullUsernameEdgeCases() {
+        assertEquals(expectedFailure, authenticator.authenticate("", "Pass123!"));
+        assertEquals(expectedFailure, authenticator.authenticate(null, "Pass123!"));
     }
     
     @Test
-    public void testEmptyPassword() {
-        String result = authenticator.authenticate("user_1", "");
-        assertTrue("Empty password should return error", 
-                   result.startsWith("Error"));
+    public void testEmptyAndNullPasswordEdgeCases() {
+        assertEquals(expectedFailure, authenticator.authenticate("user1", ""));
+        assertEquals(expectedFailure, authenticator.authenticate("user1", null));
     }
     
     @Test
-    public void testNullUsername() {
-        String result = authenticator.authenticate(null, "Pass123!");
-        assertTrue("Null username should return error", 
-                   result.startsWith("Error"));
+    public void testCaseSensitivityEdgeCases() {
+        // Passwords and usernames are case-sensitive in secure applications
+        assertEquals(expectedFailure, authenticator.authenticate("USER1", "Pass123!"));
+        assertEquals(expectedFailure, authenticator.authenticate("user1", "pass123!"));
     }
     
     @Test
-    public void testNullPassword() {
-        String result = authenticator.authenticate("user_1", null);
-        assertTrue("Null password should return error", 
-                   result.startsWith("Error"));
-    }
-    
-    @Test
-    public void testIsValidLoginTrue() {
-        assertTrue("Valid credentials should return true", 
-                   authenticator.isValidLogin("user_1", "Pass123!"));
-    }
-    
-    @Test
-    public void testIsValidLoginFalse() {
-        assertFalse("Invalid credentials should return false", 
-                    authenticator.isValidLogin("user_1", "WrongPass"));
+    public void testIsValidLoginBooleanOutputs() {
+        assertTrue("Valid credentials must return true", 
+                   authenticator.isValidLogin("user1", "Pass123!"));
+        assertFalse("Invalid credentials must return false", 
+                    authenticator.isValidLogin("user1", "WrongPass"));
     }
 }

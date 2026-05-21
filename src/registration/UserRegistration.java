@@ -19,33 +19,36 @@ public class UserRegistration {
         this.validator = new RegistrationValidator();
     }
     
-    /**
-     * Registers a new user with validation
-     * @return error message if invalid, empty string if successful
+       /**
+     * Registers a new user with strict specification validation.
+     * Matches the exact IIE string requirements for success or failure messages.
+     * 
+     * @return Specification message if invalid, or success message if successful
      */
     public String registerUser(String username, String password, String phone) {
-        // Validate username
+        // Validate username against strict specifications
         if (!validator.validateUsername(username)) {
-            return "Invalid username: Must contain underscore and be max 5 characters";
+            return "Username is not correctly formatted, please ensure that the username contains an underscore and is no more than 5 characters in length.";
         }
         
-        // Validate password
+        // Validate password complexity rules
         if (!validator.validatePassword(password)) {
-            return "Invalid password: Must be 8+ chars with uppercase, lowercase, digit, and special char";
+            return "Password is not correctly formatted, please ensure that the password contains at least 8 characters, a capital letter, a number and a special character.";
         }
         
-        // Validate phone
+        // Validate phone number format rules
         if (!validator.validatePhoneRegex(phone)) {
-            return "Invalid phone: Use format 1234567890 or 123-456-7890";
+            return "Phone number is not correctly formatted, please ensure that the phone number matches the required format.";
         }
         
-        // Store user data
+        // Store user data upon successful validation
         this.username = username;
         this.password = password;
         this.phoneNumber = phone;
         
-        return ""; // Empty string indicates success
+        return "The user has been registered successfully."; 
     }
+
     
     public String getUsername() {
         return username;
