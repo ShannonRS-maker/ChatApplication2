@@ -1,11 +1,16 @@
+/**
+ * STUDENT NAME:   [Insert Your Name Here]
+ * STUDENT NUMBER: [Insert Your Student Number Here]
+ * MODULE CODE:    PROG5121
+ * ASSIGNMENT:     POE Part 2
+ * DESCRIPTION:    Attributed ChatManager running core flow validation loops.
+ */
+
 package registration;
 
 import java.util.Scanner;
 import javax.swing.JOptionPane;
 
-/**
- * Handles Part 2 - Sending Messages, looping menu, routing choices, and saving.
- */
 public class ChatManager {
     
     private int totalMessagesAllowed;
@@ -15,24 +20,17 @@ public class ChatManager {
         this.scanner = new Scanner(System.in);
     }
     
-    /**
-     * Starts the Part 2 feature. This should only be called 
-     * after a successful login status is achieved.
-     */
     public void startChatSession() {
-        // Requirement 2: Display exact welcome message
         System.out.println("Welcome to QuickChat.");
         
-        // Requirement 5: Ask user how many messages they wish to enter
         System.out.print("Enter the number of messages you wish to enter during this session: ");
         while (!scanner.hasNextInt()) {
-            System.out.print("Invalid input. Please enter a number: ");
+            System.out.print("Invalid input. Please enter a positive integer: ");
             scanner.next();
         }
         this.totalMessagesAllowed = scanner.nextInt();
-        scanner.nextLine(); // Clear scanner buffer
+        scanner.nextLine(); 
         
-        // Requirement 4: Loop numeric menu until user chooses 'Quit' (Option 3)
         int choice = 0;
         while (choice != 3) {
             displayMenu();
@@ -40,18 +38,15 @@ public class ChatManager {
             
             if (scanner.hasNextInt()) {
                 choice = scanner.nextInt();
-                scanner.nextLine(); // Clear scanner buffer
+                scanner.nextLine(); 
                 handleMenuChoice(choice);
             } else {
                 System.out.println("Invalid selection. Please enter 1, 2, or 3.");
-                scanner.next(); // Clear invalid token
+                scanner.next(); 
             }
         }
     }
     
-    /**
-     * Displays the exact numeric menu options.
-     */
     private void displayMenu() {
         System.out.println("\nPlease choose one of the following features from the numeric menu:");
         System.out.println("1) Send Messages");
@@ -59,9 +54,6 @@ public class ChatManager {
         System.out.println("3) Quit");
     }
     
-    /**
-     * Directs the application based on the user's numeric choice.
-     */
     private void handleMenuChoice(int choice) {
         switch (choice) {
             case 1:
@@ -69,10 +61,7 @@ public class ChatManager {
                 break;
                 
             case 2:
-                // Requirement 4b / 3b: Must display "Coming Soon." exactly
                 System.out.println("Coming Soon.");
-                
-                // Construct a dummy Message object to print actual history
                 Message temp = new Message(0, "", "");
                 System.out.println(temp.printMessages());
                 break;
@@ -87,25 +76,22 @@ public class ChatManager {
         }
     }
 
-    /**
-     * Captures and validates message inputs sequentially based on the set limit.
-     */
     private void enterMessageCreationMode() {
         System.out.println("\n--- Entering Message Creation Mode ---");
         
         Message lastCreatedMessage = null;
         
-        for (int i = 1; i <= totalMessagesAllowed; i++) {
-            System.out.println("\n--- Capturing Details for Message " + i + " of " + totalMessagesAllowed + " ---");
+        for (int i = 0; i < totalMessagesAllowed; i++) {
+            int displayIndex = i + 1;
+            System.out.println("\n--- Capturing Details for Message (" + displayIndex + " of " + totalMessagesAllowed + ") ---");
             
-            // 1. Input & Validate Recipient
+            // 1. Capture & Validate Recipient
             String recipient = "";
             String recipientValidation = "";
             while (true) {
                 System.out.print("Enter Recipient Phone (Starts with '+' or '00'): ");
                 recipient = scanner.nextLine().trim();
                 
-                // Validate cell configuration on an instance
                 Message tempMsg = new Message(i, recipient, "");
                 recipientValidation = tempMsg.checkRecipientCell();
                 System.out.println(recipientValidation);
@@ -115,7 +101,7 @@ public class ChatManager {
                 }
             }
             
-            // 2. Input & Validate Message Text
+            // 2. Capture & Validate Message Content
             String text = "";
             String textValidation = "";
             while (true) {
@@ -125,16 +111,18 @@ public class ChatManager {
                 textValidation = Message.checkMessageLengthResult(text);
                 System.out.println(textValidation);
                 
-                if (textValidation.equals("Message sent")) {
+                if (textValidation.equals("Message ready to send.")) {
                     break;
                 }
             }
             
-            // Instantiate clean Message entity
+            // 3. Create clean Message entity with accurate 0-based sequence counter
             Message currentMsg = new Message(i, recipient, text);
             lastCreatedMessage = currentMsg;
             
-            // 3. User selects action (Send, Disregard, Store)
+            System.out.println("Message ID generated: " + currentMsg.getUniqueMessageID());
+            
+            // 4. Prompt user to select destination action
             System.out.println("\nOptions for handling this message:");
             System.out.println("1) Send Message");
             System.out.println("2) Disregard Message");
@@ -145,21 +133,20 @@ public class ChatManager {
             while (true) {
                 if (scanner.hasNextInt()) {
                     actionChoice = scanner.nextInt();
-                    scanner.nextLine(); // Clear buffer
+                    scanner.nextLine(); 
                     if (actionChoice >= 1 && actionChoice <= 3) {
                         break;
                     }
                 } else {
-                    scanner.next(); // Clear invalid token
+                    scanner.next(); 
                 }
                 System.out.print("Invalid choice. Enter 1, 2, or 3: ");
             }
             
-            // Route message through rubric method
             String outputStatus = currentMsg.SentMessage(actionChoice);
             System.out.println("Status: " + outputStatus);
             
-            // Requirement 7: Show message details in the exact requested order using JOptionPane
+            // Rubric Order: Message ID, Message Hash, Recipient, Message
             if (actionChoice == 1) {
                 String messageDetails = "Message ID: " + currentMsg.getUniqueMessageID() + "\n"
                         + "Message Hash: " + currentMsg.createMessageHash() + "\n"
@@ -170,7 +157,6 @@ public class ChatManager {
             }
         }
         
-        // Requirement 6: Display total accumulated sent messages at session end
         if (lastCreatedMessage != null) {
             System.out.println("\n=================================");
             System.out.println("Total messages sent in this session: " + lastCreatedMessage.returnTotalMessagess());
