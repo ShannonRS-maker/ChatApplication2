@@ -1,1 +1,6 @@
-/dist/
+*.class
+*.jar
+.DS_Store
+build/
+dist/
+.netbeans/
