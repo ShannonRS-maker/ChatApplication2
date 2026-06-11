@@ -4,6 +4,7 @@ import java.util.Scanner;
 import registration.UserRegistration;
 import login.LoginAuthenticator;
 import registration.ChatManager;
+import registration.Message;
 
 public class ChatApplication {
     
@@ -42,8 +43,11 @@ public class ChatApplication {
         String loginResult = authenticator.authenticate(loginUsername, loginPassword);
         System.out.println(loginResult);
         
-        // Requirement 1: Launch Chat Session only if login validation succeeds
+        // Requirement: Launch Chat Session only if login validation succeeds
         if (authenticator.isValidLogin(loginUsername, loginPassword)) {
+            // STEP 5.1: Automatically load stored messages from file before displaying menus
+            Message.loadStoredMessages();
+            
             ChatManager chatManager = new ChatManager();
             chatManager.startChatSession();
         }
