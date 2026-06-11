@@ -5,3 +5,11 @@
   "messageText": "Hi mom , how are you?",
   "messageHash": "48:0:HIYOU"
 }
+{
+  "uniqueMessageID": "9972061010",
+  "sequenceNumber": 0,
+  "recipientPhone": "+27817327483",
+  "messageText": "hi how are you?",
+  "messageHash": "99:0:HIYOU",
+  "attributedDeveloper": "[Insert Your Name and Student Number Here]"
+}
